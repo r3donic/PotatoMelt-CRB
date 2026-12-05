@@ -117,6 +117,42 @@ mode but must be tested.
 
 For a MOSFET/brushed setup instead, set `THROTTLE_TYPE` to `BINARY_THROTTLE`.
 
+## Motor / ESC test
+
+`tools/motor_test.py` uploads a tiny standalone sketch that bypasses OpenMelt2,
+the receiver, and the accelerometer. It outputs a standard **50 Hz servo PWM**
+signal on pin 9 and ramps the motor from 1000 us to 1300 us and back:
+
+```sh
+python3 tools/motor_test.py
+```
+
+Interactive throttle control:
+
+```sh
+python3 tools/motor_test.py --interactive
+```
+
+Commands are `+` / `-` (25 us steps), `0` for idle, `r` for the automatic ramp,
+and `q` to quit.
+
+This is the quickest way to tell whether the ESC itself arms and drives the
+motor. If it works at 50 Hz but not with OpenMelt2's 490 Hz signal, the problem
+is the board's PWM output or wiring, not the ESC firmware.
+
+The script uploads the test firmware, so the normal OpenMelt2 firmware is
+replaced until you flash it again. Add `--restore` to re-upload OpenMelt2 when
+the test exits:
+
+```sh
+python3 tools/motor_test.py --restore
+```
+
+Use `--no-upload` to connect to the test firmware without reflashing it.
+
+**Safety:** remove the propeller/wheel load, restrain the robot, use a smoke
+stopper, and connect the ESC battery only after the board is running at idle.
+
 ## Controls
 
 OpenMelt2 uses 3 channels: CH1 steering, CH2 forward/back, CH3 throttle.
