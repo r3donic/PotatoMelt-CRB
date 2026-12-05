@@ -87,8 +87,8 @@ enum throttle_modes {
 //(only used if a PWM throttle mode is chosen)
 //PWM values are 0-255 duty cycle
 #define PWM_MOTOR_ON 250                          //Motor PWM ON duty cycle (~2000us at 490Hz = full throttle)
-#define PWM_MOTOR_COAST 125                       //Motor PWM COAST duty cycle (~1000us at 490Hz = zero throttle)
-#define PWM_MOTOR_OFF 125                         //Motor PWM OFF duty cycle (~1000us at 490Hz = zero throttle)
+#define PWM_MOTOR_COAST 188                       //Motor PWM COAST duty cycle (~1000us at 490Hz = zero throttle)
+#define PWM_MOTOR_OFF 188                         //Motor PWM OFF duty cycle (~1000us at 490Hz = zero throttle)
 
 
 //----------BATTERY MONITOR----------
