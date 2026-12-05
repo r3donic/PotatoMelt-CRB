@@ -1,3 +1,5 @@
+#include <Adafruit_SleepyDog.h>
+
 #include <SparkFun_LIS331.h>
 #include <Arduino.h>
 

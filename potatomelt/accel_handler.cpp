@@ -1,3 +1,5 @@
+#include <LiquidCrystal.h>
+
 //this module interfaces with the accelerometer to provide current G-force level
 
 //Two breakout boards using the H3LIS331DL accelerometer have been tested / verified to work
@@ -12,7 +14,7 @@
 
 //Sparkfun's LIS311 library is used (also works for Adafruit part)
 
-#include <arduino.h>
+#include <Arduino.h>
 #include "melty_config.h"
 #include "accel_handler.h"
 #include "config_storage.h"

@@ -1,5 +1,5 @@
 //this module handles interfacing to the motors
-#include "arduino.h"
+#include "Arduino.h"
 #include "melty_config.h"
 #include "led_driver.h"
 #include <DShot.h>
