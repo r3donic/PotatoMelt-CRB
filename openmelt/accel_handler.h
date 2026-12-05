@@ -16,4 +16,3 @@
 void init_accel();
 
 float get_accel_force_g();
-
