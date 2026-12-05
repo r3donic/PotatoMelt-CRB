@@ -129,6 +129,36 @@ OpenMelt2 uses 3 channels: CH1 steering, CH2 forward/back, CH3 throttle.
 
 Configuration is saved to EEPROM when leaving config mode.
 
+## Live telemetry
+
+The firmware prints diagnostics over USB serial at **115200** baud while it is
+waiting for an RC signal and while it is sitting idle (throttle at 0). It does
+not print while spinning.
+
+Any serial terminal works:
+
+```sh
+arduino-cli monitor -p /dev/ttyACM0 -c baudrate=115200
+# or
+stty -F /dev/ttyACM0 115200 raw -echo && cat /dev/ttyACM0
+```
+
+A cleaner live display with optional CSV logging is included:
+
+```sh
+python3 tools/monitor.py
+python3 tools/monitor.py --csv rc-log.csv
+python3 tools/monitor.py --raw
+```
+
+To get continuous output while moving the throttle (motors disabled), uncomment
+`JUST_DO_DIAGNOSTIC_LOOP` in `openmelt/melty_config.h`, reflash, and the firmware
+will print every 250 ms without ever driving the motors. Comment it out and
+reflash to return to normal operation.
+
+Do not add serial printing inside the spin loop for flight use: USB serial can
+block and disturb the motor timing.
+
 ## Safety
 
 This is a spinning robot. Keep the battery disconnected while connecting USB,
